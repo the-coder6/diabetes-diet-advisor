@@ -1,14 +1,4 @@
-/* =========================================
-   Diabetes Diet Advisor - JavaScript
-   Handles recommendation logic, BMI,
-   water tracker, and dark mode toggle
-   ========================================= */
-
-/* ----- Food database with categories -----
-   safe     = good for diabetics
-   moderate = okay in small portions
-   avoid    = high glycemic, avoid
-*/
+ 
 const foodData = {
   banana:  { category: "moderate", note: "High in natural sugar — eat half a banana at a time." },
   apple:   { category: "safe",     note: "Rich in fiber and antioxidants. Great daily choice." },
@@ -22,8 +12,7 @@ const foodData = {
   oats:    { category: "safe",     note: "Excellent fiber source. Helps stabilize blood sugar." },
   milk:    { category: "safe",     note: "Low-fat or skimmed milk is a healthy option." }
 };
-
-/* ----- Check food recommendation ----- */
+ 
 function checkFood() {
   const sugar = parseFloat(document.getElementById("sugar").value);
   const food = document.getElementById("food").value;
@@ -63,8 +52,7 @@ function showResult(el, type, message) {
   el.textContent = message;
   el.classList.remove("hidden");
 }
-
-/* ----- BMI Calculator ----- */
+ 
 function calculateBMI() {
   const w = parseFloat(document.getElementById("weight").value);
   const h = parseFloat(document.getElementById("height").value) / 100;
@@ -84,8 +72,7 @@ function calculateBMI() {
 
   showResult(out, type, `Your BMI is ${bmi} — ${category}.`);
 }
-
-/* ----- Water intake tracker ----- */
+  
 let glasses = 0;
 function addGlass() {
   if (glasses < 8) glasses++;
